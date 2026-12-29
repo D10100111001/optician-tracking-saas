@@ -1,0 +1,68 @@
+{
+  "lab": 1,
+  "physical": false,
+  "summary": "Browse the clinic dashboard and review appointment details.",
+  "sites": [
+    {
+      "key": "home",
+      "title": "Home Wi-Fi",
+      "url": "https://optician-tracking-saas.lan.sasid.ai/"
+    }
+  ],
+  "shots": [
+    {
+      "key": "phone",
+      "title": "Zendenta on a phone screen",
+      "view": "phone",
+      "source": "local",
+      "file": ".lab/phone.png"
+    }
+  ],
+  "videos": [],
+  "checks": [
+    {
+      "key": "home",
+      "title": "Private app build",
+      "kind": "verification",
+      "run": "test -s .studio-build/public/index.html && test -s .studio-build/public/patients/index.html && test -s .studio-build/public/reservations/index.html && ! find .studio-build/public -type l -o -name \"*.map\" | grep -q .",
+      "proves": "The clinic routes export without source maps or file links.",
+      "limits": "Only built frontend pages are verified. There is no clinic database.",
+      "minutes": 1
+    }
+  ],
+  "worlds": [],
+  "ideas": [],
+  "page": {
+    "what": "Browse the clinic dashboard and review appointment details.",
+    "who": "The owner reviewing a fictional clinic schedule.",
+    "phase": "test",
+    "stands": "The current interface shows fictional records without a connected database.",
+    "docs": []
+  },
+  "about": {
+    "stack": [
+      {
+        "key": "home-service",
+        "title": "Zendenta",
+        "kind": "service",
+        "uses": [
+          "Next.js",
+          "React",
+          "TypeScript"
+        ],
+        "does": "Browse the clinic dashboard and review appointment details.",
+        "state": "working"
+      }
+    ],
+    "flows": [],
+    "decisions": [
+      {
+        "key": "home-network",
+        "title": "Use the private SASID OPS address",
+        "why": "Shah requested phone access on home Wi-Fi on December 29, 2026. The current interface shows fictional records without a connected database.",
+        "on": "2026-12-29",
+        "state": "decided"
+      }
+    ]
+  }
+}

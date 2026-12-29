@@ -2,16 +2,9 @@
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { appointments } from "./appointment-list";
 import { Separator } from "@/components/ui/separator";
-import {
-  Calendar,
-  Clock,
-  FileText,
-  MapPin,
-  Phone,
-  User,
-  X,
-} from "lucide-react";
+import { FileText, X } from "lucide-react";
 
 interface AppointmentDetailsProps {
   appointmentId: string | null;
@@ -22,7 +15,8 @@ export function AppointmentDetails({
   appointmentId,
   onClose,
 }: AppointmentDetailsProps) {
-  if (!appointmentId) {
+  const selected = appointments.find((item) => item.id === appointmentId);
+  if (!selected) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-center">
         <FileText className="h-12 w-12 text-gray-400 mb-4" />
@@ -38,63 +32,21 @@ export function AppointmentDetails({
     <div>
       <div className="flex items-center justify-between mb-6">
         <h3 className="font-semibold text-lg">Appointment Details</h3>
-        <Button variant="ghost" size="icon" onClick={onClose}>
+        <Button aria-label="Close appointment" variant="ghost" size="icon" onClick={onClose}>
           <X className="h-4 w-4" />
         </Button>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         <div>
-          <Label className="text-muted-foreground">Patient Information</Label>
-          <div className="mt-2 space-y-2">
-            <div className="flex items-center gap-2">
-              <User className="h-4 w-4 text-muted-foreground" />
-              <span>Emma Wilson</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-muted-foreground" />
-              <span>+1 (555) 123-4567</span>
-            </div>
-          </div>
+          <Label className="text-muted-foreground">Patient</Label>
+          <p>{selected.patient.name}</p>
         </div>
-
         <Separator />
-
         <div>
-          <Label className="text-muted-foreground">Appointment Information</Label>
-          <div className="mt-2 space-y-2">
-            <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-muted-foreground" />
-              <span>Monday, January 15, 2024</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-muted-foreground" />
-              <span>09:00 AM (1 hour)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-muted-foreground" />
-              <span>Room 3, Floor 2</span>
-            </div>
-          </div>
-        </div>
-
-        <Separator />
-
-        <div>
-          <Label className="text-muted-foreground">Treatment Details</Label>
-          <p className="mt-2">Tooth cleaning and general check-up</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Regular cleaning and examination of teeth and gums
-          </p>
-        </div>
-
-        <div className="flex gap-3">
-          <Button className="flex-1" variant="outline">
-            Reschedule
-          </Button>
-          <Button className="flex-1" variant="destructive">
-            Cancel
-          </Button>
+          <Label className="text-muted-foreground">Appointment</Label>
+          <p>{selected.time} · {selected.duration}</p>
+          <p>{selected.patient.problem}</p>
         </div>
       </div>
     </div>

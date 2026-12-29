@@ -1,10 +1,8 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import { Sidebar } from '@/components/sidebar';
 import { ThemeProvider } from '@/components/theme-provider';
 
-const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Zendenta - Dental Clinic Management',
@@ -18,11 +16,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className="font-sans">
         <ThemeProvider attribute="class" defaultTheme="light">
-          <div className="flex h-screen">
+          <div className="flex min-h-screen flex-col md:flex-row">
             <Sidebar />
-            <main className="flex-1 overflow-y-auto bg-gray-50">
+            <main className="min-w-0 flex-1 bg-gray-50">
               {children}
             </main>
           </div>

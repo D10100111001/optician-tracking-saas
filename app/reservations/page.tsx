@@ -13,11 +13,11 @@ export default function ReservationsPage() {
   const [selectedAppointment, setSelectedAppointment] = useState<string | null>(null);
 
   return (
-    <div className="flex-1 p-8 pt-6">
+    <div className="flex-1 p-4 md:p-8">
       <ReservationHeader />
       
-      <div className="grid grid-cols-12 gap-6 mt-6">
-        <Card className="col-span-3 p-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-6">
+        <Card className="min-w-0 xl:col-span-3 p-4">
           <Calendar
             mode="single"
             selected={date}
@@ -27,15 +27,18 @@ export default function ReservationsPage() {
           <DentistSchedule className="mt-6" />
         </Card>
 
-        <div className="col-span-5">
+        <div className="min-w-0 xl:col-span-5">
           <AppointmentList
             date={date}
             selectedId={selectedAppointment}
-            onSelect={setSelectedAppointment}
+            onSelect={(id) => {
+              setSelectedAppointment(id);
+              requestAnimationFrame(() => document.getElementById("details")?.scrollIntoView({block: "nearest"}));
+            }}
           />
         </div>
 
-        <Card className="col-span-4 p-6">
+        <Card id="details" className="min-w-0 xl:col-span-4 p-6">
           <AppointmentDetails
             appointmentId={selectedAppointment}
             onClose={() => setSelectedAppointment(null)}

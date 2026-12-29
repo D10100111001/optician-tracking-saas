@@ -11,19 +11,19 @@ interface DentistScheduleProps {
 const dentists = [
   {
     name: "Dr. Sarah Smith",
-    image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&q=80",
+
     status: "available",
     appointments: 5
   },
   {
     name: "Dr. Michael Johnson",
-    image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&q=80",
+
     status: "busy",
     appointments: 8
   },
   {
     name: "Dr. Emily Williams",
-    image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=100&h=100&q=80",
+
     status: "available",
     appointments: 3
   }
@@ -40,9 +40,7 @@ export function DentistSchedule({ className }: DentistScheduleProps) {
             className="flex items-center justify-between p-2 rounded-lg hover:bg-gray-50"
           >
             <div className="flex items-center gap-3">
-              <Avatar className="h-8 w-8">
-                <img src={dentist.image} alt={dentist.name} />
-              </Avatar>
+              <Avatar className="h-9 w-9 items-center justify-center bg-blue-50 text-blue-800">{dentist.name.charAt(0)}</Avatar>
               <div>
                 <p className="text-sm font-medium">{dentist.name}</p>
                 <p className="text-xs text-muted-foreground">

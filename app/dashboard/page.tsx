@@ -5,7 +5,7 @@ import { DashboardHeader } from "@/components/dashboard/header";
 
 export default function DashboardPage() {
   return (
-    <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="flex-1 space-y-4 p-4 md:p-8">
       <DashboardHeader />
       
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -55,8 +55,8 @@ export default function DashboardPage() {
         </Card>
       </div>
       
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4">
+      <div className="grid gap-4 lg:grid-cols-7">
+        <Card className="min-w-0 lg:col-span-4">
           <CardHeader>
             <CardTitle>Overview</CardTitle>
           </CardHeader>
@@ -64,7 +64,7 @@ export default function DashboardPage() {
             <Overview />
           </CardContent>
         </Card>
-        <Card className="col-span-3">
+        <Card className="min-w-0 lg:col-span-3">
           <CardHeader>
             <CardTitle>Recent Patients</CardTitle>
           </CardHeader>
